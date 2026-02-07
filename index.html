@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Will You Be Mine Forever?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Crimson+Text&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #bfa98a; /* book cover tone */
+  background-image:
+    radial-gradient(rgba(0,0,0,0.25) 1px, transparent 0);
+  background-size: 3px 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 60px 20px;
+}
+
+
+.paper {
+  background: linear-gradient(
+    to right,
+    #e6d3a3 0%,
+    #f4e1c1 8%,
+    #f7e7c8 50%,
+    #f4e1c1 92%,
+    #e6d3a3 100%
+  );
+
+  width: 760px;
+  max-width: 95%;
+  padding: 70px 80px;
+  border-radius: 18px;
+  position: relative;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.45),
+    inset 0 0 30px rgba(0,0,0,0.15);
+
+  font-family: 'Crimson Text', serif;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+
+
+.paper:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  text-align: center;
+  font-size: 52px;
+  margin-bottom: 30px;
+  color: #2f1e12;
+}
+
+
+p {
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.buttons {
+  margin-top: 30px;
+  text-align: center;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Crimson Text', serif;
+}
+
+#yes {
+  background: #b11226;
+  color: white;
+}
+
+#no {
+  background: #555;
+  color: white;
+  position: absolute;
+}
+
+#result {
+  text-align: center;
+  font-size: 32px;
+  font-family: 'Great Vibes', cursive;
+  margin-top: 20px;
+  display: none;
+}
+
+/* Rose petals */
+.petal {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+  <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<div class="paper">
+  <h1>Jaan ❤️</h1>
+
+  <p>
+    Thankyou for choosing me every single day, we know its long distance and its hard not to see each other
+    not to hold each other, but thakyou for choosing me even when things fell apart, even when time was hard.
+    I am trying everyday to end this long distance and be with you, believe me its all i want but things are 
+    getting delayed - that 6 month promise became 1 year 5 month today, one day when i come to you leaving this 
+    shittiest city where there is not a single atom of you, uffff that day.....<br>
+
+    I love you, everything about you❤️❤️❤️<br><br>
+
+    From the moment you entered my life, everything found meaning.<br><br>
+    Today, on our 1 year & 5 month anniversary and this beautiful Propose Day,<br>
+
+    Kash hum sath hote yh line pichle dhed saal se bol rhe hai and it breaks me, ab toh shbd b khtm ho gye 
+    bolne k liye bhi, kya bolu and ksi muh se bolu khair this is love letter isko sad letter nhi bannana
+    Aaj mrko bss yhi khena hai ki thankyou for being there, thankyou for being you, thankyou for sticking
+    with me even when thing were hard, we were fighting, all of this comes to a single thing that is love
+
+    Happy 1 year 5 month anniversary babe<br><br>
+    
+    I don’t just want to say *I love you*.<br><br>
+    I want to promise you my forever following: <br>
+    my support, my loyalty, my heart, and my soul, my everything.<br><br>
+    Will you walk this lifetime with me?
+  </p>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙃</button>
+  </div>
+
+  <div id="result">She said YES 💕🌹</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+const music = document.getElementById("bgMusic");
+
+let musicStarted = false;
+
+// Start music on first interaction
+document.addEventListener("click", startMusicOnce);
+document.addEventListener("mousemove", startMusicOnce);
+
+function startMusicOnce() {
+  if (!musicStarted) {
+    music.volume = 0.5;
+    music.play();
+    musicStarted = true;
+  }
+}
+
+noBtn.style.left = "60%";
+noBtn.style.top = "20px";
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 70;
+  const y = Math.random() * 40;
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  startPetals();
+});
+
+function startPetals() {
+  for (let i = 0; i < 60; i++) {
+    createPetal();
+  }
+}
+
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerText = "🌹";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = 3 + Math.random() * 10 + "s";
+  document.body.appendChild(petal);
+
+  setTimeout(() => {
+    petal.remove();
+  }, 6000);
+}
+</script>
+
+
+</body>
+</html>
